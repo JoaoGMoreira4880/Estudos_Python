@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 produtos = ['Feijão', 'Arroz', 'Abobora', 'Tomate']
 preco = [15.90, 18.99, 7.50, 22.50]
 total = 0
@@ -22,7 +21,6 @@ for i in range(len(produtos)):
 print(f'DESCONTO: {calcular_desconto(total) * 100}%')
 total_descontado = total - (total * calcular_desconto(total))
 print(f'TOTAL S/ DESCONTO: {formatar_real(total)}')
-=======
 produtos = ['Feijão', 'Arroz', 'Abobora', 'Tomate']
 preco = [15.90, 18.99, 7.50, 22.50]
 total = 0
@@ -46,5 +44,4 @@ for i in range(len(produtos)):
 print(f'DESCONTO: {calcular_desconto(total) * 100:.0f}%')
 total_descontado = total - (total * calcular_desconto(total))
 print(f'TOTAL S/ DESCONTO: {formatar_real(total)}')
->>>>>>> f2da1c1 (Criação da função de ler_dados e inicio da função do gradiente)
 print(f'TOTAL C/ DESCONTO: {formatar_real(total_descontado)}')

@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-# ficha do mercado
+
 produto1 = 'Arroz'
 preco1 = 15.90
 quantidade1 = float(input('Quantos quilos de arroz comprou ? \n'))
@@ -30,8 +29,6 @@ print(f'TOTAL: R${total:.2f}')
 print(f'Desconto a ser aplicado: R${desconto:.2f}')
 print(f'TOTAL com desconto: R${total - desconto}')
 print(f'Desconto aplicado: {desconto}%')
-=======
-# ficha do mercado
 produto1 = 'Arroz'
 preco1 = 15.90
 quantidade1 = float(input('Quantos quilos de arroz comprou ? \n'))
@@ -63,4 +60,3 @@ print(f'TOTAL: R${total:.2f}')
 print(f'Desconto a ser aplicado: R${desconto:.2f}')
 print(f'TOTAL com desconto: R${total - desconto:.2f}')
 print(f'Desconto aplicado: R${desconto}')
->>>>>>> f2da1c1 (Criação da função de ler_dados e inicio da função do gradiente)
