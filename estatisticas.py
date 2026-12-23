@@ -79,7 +79,6 @@ def embaralhar(x,y):
     for i in lista:
        x_novo.append(x[i])
        y_novo.append(y[i])
-    print(x_novo, y_novo)
     return x_novo, y_novo
 
 def dividir(x,y):
@@ -93,33 +92,19 @@ def dividir(x,y):
 
     return x_treino, y_treino, x_teste, y_teste
 
-def normalizar (x, media, desvio):
+def normalizar (x, media_treino, desvio):
+    x_normalizado = []
     for i in x:
-        x[i].append((x[i] - media) / desvio)
-
+        x_normalizado.append((i - media_treino) / desvio)
+        
+    return x_normalizado
 
 def passo_gradiente(peso, b):
     soma_produtos = 0.0
     soma_erro_b = 0.0
 
-xs = [1, 2, 3, 4]
-ys = [2, 4, 6, 8]
-lista = [2, 4, 4, 4, 5, 5, 7, 9]
-candidatos = [0, 1, 1.5, 1.9, 2.1, 3, 4]
-previstos = prever(xs, 1, 0)
-media_teste = media(lista)
-maior_teste = maior(lista)
-variancia_teste = variancia(lista)
-mse = erro_quadratico_medio(ys, previstos)
-x = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-y = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
-
-for a in [0, 1, 2, 3, 4]:
-    previstos = prever(xs, a, 0)
-    print(a, erro_quadratico_medio(ys, previstos))
-print(f'MELHOR A: {melhor_a(xs, ys, candidatos)}')
-print(melhor_a(xs, ys, [0, 1, 1.5, 1.9, 2.1, 3, 4]))
-a, b = melhor_ab(xs, ys, [0, 1, 2, 3, 4], [0, 1, 2, 3])
-print(f'y = {a}x + {b}')
-#embaralhar(x,y)
-#dividir(x,y)
+x,y =  ler_dados('dados.csv')
+x_novo, y_novo = embaralhar(x, y)
+x_treino, y_treino, x_teste, y_teste = dividir(x_novo, y_novo)
+x_treino_norm = normalizar(x_treino, media(x_treino), desvio_padrao(x_treino))
+print(f'{media(x_treino_norm)}\n {media(normalizar(x_teste, media(x_treino), desvio_padrao(x_treino)))}\n')
