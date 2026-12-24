@@ -30,10 +30,10 @@ def erro_quadratico_medio (reais, previstos):
         soma += (reais[i] - previstos[i])**2
     return soma / len(reais)
 
-def prever (xs, a ,b):
+def prever (xs, peso ,b):
     resultado = []
     for x in xs:
-        y_previsto = a * x + b
+        y_previsto = peso * x + b
         resultado.append(y_previsto)
     return resultado
 
@@ -99,12 +99,34 @@ def normalizar (x, media_treino, desvio):
         
     return x_normalizado
 
-def passo_gradiente(peso, b):
+def passo_gradiente(x, y, peso, b, taxa):
+    chutes = prever(x, peso, b)
     soma_produtos = 0.0
     soma_erro_b = 0.0
+    n = len(x)
+    for i in range(n):
+        erro = y[i] - chutes[i]
+        soma_produtos += (x[i] * erro)
+        soma_erro_b += erro
+    gradiente_peso = (-2 * soma_produtos) / n
+    gradiente_b = (-2 * soma_erro_b) / n
+    peso_novo = peso - (taxa * gradiente_peso)
+    b_novo = b - (taxa * gradiente_b)
 
+    return peso_novo, b_novo
+
+
+epoca = 50
 x,y =  ler_dados('dados.csv')
 x_novo, y_novo = embaralhar(x, y)
 x_treino, y_treino, x_teste, y_teste = dividir(x_novo, y_novo)
 x_treino_norm = normalizar(x_treino, media(x_treino), desvio_padrao(x_treino))
 print(f'{media(x_treino_norm)}\n {media(normalizar(x_teste, media(x_treino), desvio_padrao(x_treino)))}\n')
+peso = 0
+b = 0
+for i in range(epoca):
+    mse = erro_quadratico_medio(y_treino, prever(x_treino_norm, peso, b))
+    peso_novo, b_novo = passo_gradiente(x_treino_norm, y_treino, peso, b, 0.1)
+    print(f'Epoca: {i} | MSE: {mse:.3f} | peso: {peso:.3f} | b: {b:.3f}\n')
+    peso = peso_novo
+    b = b_novo 
