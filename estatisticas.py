@@ -115,12 +115,20 @@ def passo_gradiente(x, y, peso, b, taxa):
 
     return peso_novo, b_novo
 
+def calcular_R2 (x, y, peso, b):
+    variancia_y = variancia(y)
+    return 1 - erro_quadratico_medio(y, prever(x, peso, b)) / variancia_y
 
+def converter_escala (peso, b, media, desvio):
+    peso_original = peso / desvio
+    b_original = b - peso * media / desvio
+    return b_original, peso_original
 epoca = 50
 x,y =  ler_dados('dados.csv')
 x_novo, y_novo = embaralhar(x, y)
 x_treino, y_treino, x_teste, y_teste = dividir(x_novo, y_novo)
 x_treino_norm = normalizar(x_treino, media(x_treino), desvio_padrao(x_treino))
+x_teste_norm = normalizar(x_teste, media(x_treino), desvio_padrao(x_treino))
 print(f'{media(x_treino_norm)}\n {media(normalizar(x_teste, media(x_treino), desvio_padrao(x_treino)))}\n')
 peso = 0
 b = 0
@@ -130,3 +138,9 @@ for i in range(epoca):
     print(f'Epoca: {i} | MSE: {mse:.3f} | peso: {peso:.3f} | b: {b:.3f}\n')
     peso = peso_novo
     b = b_novo 
+print(f'MSE do treino: {erro_quadratico_medio(y_treino, prever(x_treino_norm, peso, b)):.3f}')
+print(f'MSE do teste: {erro_quadratico_medio(y_teste, prever(x_teste_norm, peso, b)):.3f}')
+print(f'R2 do treino: {calcular_R2(x_treino_norm, y_treino, peso, b):.3f}')
+print(f'R2 do teste: {calcular_R2(x_teste_norm, y_teste, peso, b):.3f}')
+b_original, peso_original = converter_escala(peso, b, media(x_treino), desvio_padrao(x_treino))
+print(f'A reta original é: y = {peso_original:.3f} * x + {b_original:.3f}')
