@@ -123,6 +123,9 @@ def converter_escala (peso, b, media, desvio):
     peso_original = peso / desvio
     b_original = b - peso * media / desvio
     return b_original, peso_original
+
+def salvar_modelo (peso, b, modelo):
+    
 epoca = 50
 x,y =  ler_dados('dados.csv')
 x_novo, y_novo = embaralhar(x, y)
@@ -144,3 +147,6 @@ print(f'R2 do treino: {calcular_R2(x_treino_norm, y_treino, peso, b):.3f}')
 print(f'R2 do teste: {calcular_R2(x_teste_norm, y_teste, peso, b):.3f}')
 b_original, peso_original = converter_escala(peso, b, media(x_treino), desvio_padrao(x_treino))
 print(f'A reta original é: y = {peso_original:.3f} * x + {b_original:.3f}')
+#previsao_a = x_treino[0] * peso_original + b_original
+#previsao_b = x_treino_norm[0] * peso + b
+#print(f'X do treino: {previsao_a:.3f} \nX do treino normalizado: {previsao_b:.3f}')
