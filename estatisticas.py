@@ -124,8 +124,21 @@ def converter_escala (peso, b, media, desvio):
     b_original = b - peso * media / desvio
     return b_original, peso_original
 
-def salvar_modelo (peso, b, modelo):
-    
+def salvar_modelo (peso, b, caminho):
+    with open(caminho, 'w') as arquivo:
+        arquivo.write(f"{peso}\n")
+        arquivo.write(f"{b}\n")
+
+def carregar_modelo (caminho):
+    with open(caminho, 'r') as arquivo:
+        peso_carregado = arquivo.readline()
+        b_carregado = arquivo.readline()
+        peso_carregado = peso_carregado.rstrip("\r\n")
+        b_carregado = b_carregado.rstrip("\r\n")
+
+    return float(peso_carregado), float(b_carregado)
+
+
 epoca = 50
 x,y =  ler_dados('dados.csv')
 x_novo, y_novo = embaralhar(x, y)
@@ -150,3 +163,4 @@ print(f'A reta original é: y = {peso_original:.3f} * x + {b_original:.3f}')
 #previsao_a = x_treino[0] * peso_original + b_original
 #previsao_b = x_treino_norm[0] * peso + b
 #print(f'X do treino: {previsao_a:.3f} \nX do treino normalizado: {previsao_b:.3f}')
+salvar_modelo(peso_original, b_original, "modelo.txt")
